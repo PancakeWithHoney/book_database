@@ -127,6 +127,10 @@ def parse_book(url):
         attrs={"name": "description"}
     )
 
+    # 7. Цена
+    price_tag = soup.find("meta", itemprop="price")
+    price = price_tag.get("content") if price_tag else None
+
     description = (
         description_tag.get("content")
         if description_tag
@@ -146,6 +150,7 @@ def parse_book(url):
         "publisher": publisher,
         "year": year,
         "pages": pages,
+        "price": price,
         "description": description,
         "source_url": url,
         "image_url": image_url,

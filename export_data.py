@@ -28,6 +28,7 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Загружаем ссылки
 with open(URLS_FILE, "r", encoding="utf-8") as file:
+
     urls_by_site = json.load(file)
 
 
@@ -38,6 +39,8 @@ for site, urls in urls_by_site.items():
     books = []
 
     print(f"\nОбработка сайта: {site}")
+
+
 
     for index, url in enumerate(urls, start=1):
         try:
@@ -54,6 +57,7 @@ for site, urls in urls_by_site.items():
         time.sleep(1)
 
     # Сохраняем JSON
+
     json_path = OUTPUT_DIR / f"{site}.json"
 
     with open(json_path, "w", encoding="utf-8") as file:

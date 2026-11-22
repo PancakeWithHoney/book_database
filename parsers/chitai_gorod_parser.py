@@ -24,6 +24,21 @@ def parse_chitai_gorod_book(url):
 
     soup = BeautifulSoup(response.text, "html.parser")
 
+    price_tag = soup.find(
+        "span",
+        class_="product-offer-price__actual"
+    )
+
+    price = None
+
+    if price_tag:
+        price = price_tag.get_text(" ", strip=True)
+
+        if price:
+            price = price.replace("\xa0", " ").replace("\u202f", " ").strip()
+
+
+
     book = {field: None for field in BOOK_FIELDS}
 
     # Название
@@ -80,6 +95,7 @@ def parse_chitai_gorod_book(url):
                     book["publisher"] = item.get("publisher")
                     book["year"] = item.get("datePublished")
                     book["pages"] = item.get("numberOfPages")
+                    book["price"] = price
 
         except json.JSONDecodeError:
             continue
