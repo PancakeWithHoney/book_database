@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Карточка книги — Book Database</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        window.BOOK_ID = {{ book_id|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/product.js') }}" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="/">Book<span>Database</span></a>
+    <a class="back-link" href="/">← К поиску</a>
+</header>
+
+<main class="container product-container">
+    <div id="product-status" class="status">Загружаем информацию о книге…</div>
+    <section id="product-content" hidden>
+        <div class="product-main">
+            <div class="product-cover-wrap">
+                <img id="product-image" class="product-cover" alt="Обложка книги">
+            </div>
+            <div class="product-info">
+                <p class="eyebrow">Карточка книги</p>
+                <h1 id="product-title"></h1>
+                <p id="product-authors" class="product-authors"></p>
+                <dl class="details-list">
+                    <div><dt>Издательство</dt><dd id="product-publisher">Не указано</dd></div>
+                    <div><dt>Год издания</dt><dd id="product-year">Не указан</dd></div>
+                    <div><dt>Количество страниц</dt><dd id="product-pages">Не указано</dd></div>
+                    <div><dt>ISBN</dt><dd id="product-isbn">Не указан</dd></div>
+                </dl>
+                <div id="product-description" class="description"></div>
+            </div>
+        </div>
+
+        <section class="offers-section">
+            <div class="section-heading">
+                <h2>Предложения магазинов</h2>
+                <span id="offers-count" class="muted"></span>
+            </div>
+            <div id="offers-list" class="offers-list"></div>
+        </section>
+    </section>
+</main>
+
+<footer class="site-footer">Учебный проект по дисциплине «Базы данных»</footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book Database — поиск книг</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="/">Book<span>Database</span></a>
+    <span class="header-note">Поиск книг в трёх магазинах</span>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <p class="eyebrow">Единый каталог</p>
+        <h1>Найдите нужную книгу</h1>
+        <p class="hero-text">Поиск по названию, автору, описанию или ISBN.</p>
+
+        <form id="search-form" class="search-form">
+            <input
+                id="search-input"
+                type="search"
+                placeholder="Например, Мастер и Маргарита"
+                autocomplete="off"
+                aria-label="Поиск книг"
+            >
+            <button type="submit">Найти</button>
+        </form>
+        <p class="hint">Можно оставить поле пустым, чтобы показать последние добавленные книги.</p>
+    </section>
+
+    <section class="results-section">
+        <div class="section-heading">
+            <h2 id="results-heading">Книги в каталоге</h2>
+            <span id="results-count" class="muted"></span>
+        </div>
+        <div id="status" class="status" role="status">Загружаем каталог…</div>
+        <div id="results" class="book-grid"></div>
+    </section>
+</main>
+
+<footer class="site-footer">Учебный проект по дисциплине «Базы данных»</footer>
+</body>
+</html>
