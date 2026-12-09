@@ -3,6 +3,7 @@ import re
 
 import requests
 from bs4 import BeautifulSoup
+
 from parsers.data_schema import BOOK_FIELDS
 
 
@@ -121,21 +122,25 @@ def parse_book(url):
             if text.isdigit():
                 pages = int(text)
 
-    # 6. Краткое описание из метаданных
-    description_tag = soup.find(
-        "meta",
-        attrs={"name": "description"}
+    # 6. Полное описание (аннотация)
+    description_block = soup.find(
+        class_="_wrapper_1rsml_1"
     )
+
+    description = (
+        description_block.get_text(" ", strip=True)
+        if description_block
+        else None
+    )
+
+    if not description:
+        print(
+            f"Предупреждение: аннотация не найдена: {url}"
+        )
 
     # 7. Цена
     price_tag = soup.find("meta", itemprop="price")
     price = price_tag.get("content") if price_tag else None
-
-    description = (
-        description_tag.get("content")
-        if description_tag
-        else None
-    )
 
     # Проверяем, что страница действительно содержит книгу
     if not title:

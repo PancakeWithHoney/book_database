@@ -13,17 +13,18 @@ from parsers.book24_parser import parse_book24
 # Соответствие сайтов и их парсеров
 PARSERS = {
     "labirint": parse_book,
-    "chitai_gorod": parse_chitai_gorod_book,
-    "book24": parse_book24
+
 }
 
 
-# Файл со ссылками
-URLS_FILE = Path("book_urls.json")
+# Корневая папка проекта: D:\GitHubb\book_database
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+# Файл со списком URL
+URLS_FILE = BASE_DIR / "data" / "raw" / "book_urls.json"
 
 # Папка для сохранения результатов
-OUTPUT_DIR = Path("data/raw")
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_DIR = BASE_DIR / "data" / "raw"
 
 
 # Загружаем ссылки

@@ -98,7 +98,7 @@ if __name__ == "__main__":
     print("Начинаем сбор ссылок Labirint...")
 
     try:
-        urls = collect_book_urls(limit=1000, max_pages=17)
+        urls = collect_book_urls(limit=10, max_pages=17)
 
         for url in urls:
             print(url)
